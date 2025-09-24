@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>E-commerce</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Simulador e-commerce.">
+    <meta name="keywords" content="plataforma, desenvolvimento web, frontend, e-commerce">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="home">
+    <Header>
+        <h1>E-Commerce</h1>
+
+        <p>John Doe</p>
+    </Header>
+
+    <div class="filters">
+        <input type="text" placeholder="Pesquisar produtos" name="search" id="search">
+
+        <select name="sort" id="sort">
+            <option value="default">default</option>
+            <option value="price-asc">Preço: Baixo/Alto</option>
+            <option value="price-desc">Preço: Alto/Baixo</option>
+            <option value="name-asc">Nome: A-Z</option>
+            <option value="name-desc">Nome: Z-A</option>
+        </select>
+    </div>
+
+    <section class="products">
+        <div class="product-card">
+            <img src="https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg" alt="Product 1">
+
+            <div class="textMobile">
+                <h2>Produto 1</h2>
+                <p class="price">100€</p>
+                <p class="desc">Descrição do produto 1.</p>
+            </div>
+
+            <button class="buy">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg" alt="Product 2">
+            <div class="textMobile">
+                <h2>Produto 2</h2>
+                <p class="price">150€</p>
+                <p class="desc">Descrição do produto 2.</p>
+            </div>
+            <button class="buy">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg" alt="Product 3">
+            <div class="textMobile">
+                <h2>Produto 3</h2>
+                <p class="price">200€</p>
+                <p class="desc">Descrição do produto 3.</p>
+            </div>
+            <button class="buy">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg" alt="Product 4">
+            <div class="textMobile">
+                <h2>Produto 4</h2>
+                <p class="price">250€</p>
+                <p class="desc">Descrição do produto 4.</p>
+            </div>
+            <button class="buy">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg" alt="Product 5">
+            <div class="textMobile">
+                <h2>Produto 5</h2>
+                <p class="price">300€</p>
+                <p class="desc">Descrição do produto 5.</p>
+            </div>
+            <button class="buy">Comprar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg" alt="Product 6">
+            <div class="textMobile">
+                <h2>Produto 6</h2>
+                <p class="price">350€</p>
+                <p class="desc">Descrição do produto 6.</p>
+            </div>
+            <button class="buy">Comprar</button>
+        </div>
+    </section>
+
+    <section class="cart hideMobile">
+        <h2 class="title">Carrinho</h2>
+
+        <div class="cart-card">
+            <div class="product-card horizontal">
+                <img class="small" src="https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg" alt="Product 1">
+                <div class="text">
+                    <h2>Produto 1</h2>
+                    <p class="price">100€</p>
+                </div>
+                <button class="remove">remover</button>
+            </div>
+
+            <p class="total">Total <Span>100€</Span></p>
+
+            <button class="checkout">Checkout</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© all rights reseerved, 2025</p>
+    </footer>
+
+    <script src="" async defer></script>
+</body>
+
+</html>
