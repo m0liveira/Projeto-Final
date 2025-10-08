@@ -3,6 +3,8 @@ const signupBtn = document.getElementById("signup");
 const label = document.getElementById("label");
 const submitBtn = document.getElementById("submitBtn");
 const form = document.getElementById("form");
+const alertBox = document.getElementById("alert");
+const message = document.getElementById("message");
 
 function onLoad() {
   let eCommerceData = JSON.parse(localStorage.getItem("eCommerce")) || [];
@@ -36,6 +38,10 @@ function changeForm(event) {
 }
 
 function validateForm(event) {
+  alertBox.classList.remove("showAlert");
+  alertBox.classList.remove("success");
+  alertBox.classList.remove("animate");
+  message.classList.remove("success");
   event.preventDefault();
 
   const email = document.getElementById("email").value.trim();
@@ -45,27 +51,57 @@ function validateForm(event) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!checkbox.checked && label.textContent === "Aceitar termos e condições") {
-    alert("Aceite os termos e condições");
+    message.textContent = "Tem de aceitar os termos e condições";
+    alertBox.classList.add("showAlert");
+    alertBox.classList.add("animate");
+
+    setTimeout(() => {
+      alertBox.classList.remove("showAlert");
+    }, 1100);
     return false;
   }
 
   if (!email) {
-    alert("Email é obrigatório");
+    message.textContent = "O email é obrigatório";
+    alertBox.classList.add("showAlert");
+    alertBox.classList.add("animate");
+
+    setTimeout(() => {
+      alertBox.classList.remove("showAlert");
+    }, 1100);
     return false;
   }
 
   if (!emailRegex.test(email)) {
-    alert("O email não é válido");
+    message.textContent = "O email é inválido";
+    alertBox.classList.add("showAlert");
+    alertBox.classList.add("animate");
+
+    setTimeout(() => {
+      alertBox.classList.remove("showAlert");
+    }, 1100);
     return false;
   }
 
   if (!password) {
-    alert("Password é obrigatória");
+    message.textContent = "A password é obrigatória";
+    alertBox.classList.add("showAlert");
+    alertBox.classList.add("animate");
+
+    setTimeout(() => {
+      alertBox.classList.remove("showAlert");
+    }, 1100);
     return false;
   }
 
   if (password.length < 6) {
-    alert("Password tem de ter pelo menos 6 caracteres");
+    message.textContent = "A password tem de ter pelo menos 6 caracteres";
+    alertBox.classList.add("showAlert");
+    alertBox.classList.add("animate");
+
+    setTimeout(() => {
+      alertBox.classList.remove("showAlert");
+    }, 1100);
     return false;
   }
 
@@ -90,8 +126,14 @@ function handleSubmit(event) {
     );
 
     if (!user) {
-      alert("Login inválido");
-      return;
+      message.textContent = "Email ou password incorretos";
+      alertBox.classList.add("showAlert");
+      alertBox.classList.add("animate");
+
+      setTimeout(() => {
+        alertBox.classList.remove("showAlert");
+        return;
+      }, 1100);
     }
 
     eCommerceData = eCommerceData.map((item) => {
@@ -113,8 +155,7 @@ function handleSubmit(event) {
     }
 
     localStorage.setItem("eCommerce", JSON.stringify(eCommerceData));
-
-    alert("Login com sucesso!");
+    
     window.location.replace("home.html");
     return;
   }
@@ -124,7 +165,13 @@ function handleSubmit(event) {
   const userExists = eCommerceData.some((item) => item.user.email === email);
 
   if (userExists) {
-    alert("Utilizador já existe");
+    message.textContent = "Utilizador já existe";
+    alertBox.classList.add("showAlert");
+    alertBox.classList.add("animate");
+
+    setTimeout(() => {
+      alertBox.classList.remove("showAlert");
+    }, 1100);
     return;
   }
 
@@ -151,5 +198,14 @@ function handleSubmit(event) {
   }
 
   localStorage.setItem("eCommerce", JSON.stringify(eCommerceData));
-  alert("Registo com sucesso!");
+
+  message.textContent = "Registo com sucesso! Efetue o login.";
+  alertBox.classList.add("showAlert");
+  alertBox.classList.add("animate");
+  alertBox.classList.add("success");
+  message.classList.add("success");
+
+  setTimeout(() => {
+    alertBox.classList.remove("showAlert");
+  }, 1100);
 }

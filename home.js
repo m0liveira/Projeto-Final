@@ -91,6 +91,8 @@ const productsContainer = document.querySelector(".products");
 const cartContainer = document.querySelector(".cart-card");
 const searchInput = document.getElementById("search");
 const sortSelect = document.getElementById("sort");
+const alertBox = document.getElementById("alert");
+const message = document.getElementById("message");
 
 let currentSearchTerm = "";
 let currentSortValue = "default";
@@ -214,7 +216,23 @@ function renderCart() {
   });
 
   document.querySelector(".checkout").addEventListener("click", () => {
-    alert(`Checkout concluído! Total: ${total}€`);
+    alertBox.classList.remove("showAlert");
+    alertBox.classList.remove("success");
+    alertBox.classList.remove("animate");
+    message.classList.remove("success");
+
+    setTimeout(() => {
+      message.textContent = `Checkout concluído! Total: ${total}€`;
+      alertBox.classList.add("showAlert");
+      alertBox.classList.add("animate");
+      alertBox.classList.add("success");
+      message.classList.add("success");
+    }, 100);
+
+    setTimeout(() => {
+      alertBox.classList.remove("showAlert");
+    }, 1100);
+
     eCommerceData = eCommerceData.map((item) => {
       if (item.user.loggedIn) item.cart = [];
       return item;
@@ -227,14 +245,9 @@ function renderCart() {
 function addToCart(product) {
   eCommerceData = eCommerceData.map((item) => {
     if (item.user.loggedIn) {
-      const exists = item.cart.some((p) => p.id === product.id);
-      if (!exists) {
-        item.cart.push(product);
-        localStorage.setItem("eCommerce", JSON.stringify(eCommerceData));
-        renderCart();
-      } else {
-        alert("Este produto já está no carrinho.");
-      }
+      item.cart.push(product);
+      localStorage.setItem("eCommerce", JSON.stringify(eCommerceData));
+      renderCart();
     }
     return item;
   });
@@ -267,6 +280,28 @@ function logOut() {
 }
 
 function onLoad() {
+  alertBox.classList.remove("showAlert");
+  alertBox.classList.remove("success");
+  alertBox.classList.remove("animate");
+  message.classList.remove("success");
+
+  const user = eCommerceData.find((item) => item.user.loggedIn);
+
+  if (!user) {
+    window.location.replace("index.html");
+    return;
+  }
+
   renderProducts(products);
   renderCart();
+
+  message.textContent = "Login com sucesso!";
+  alertBox.classList.add("showAlert");
+  alertBox.classList.add("animate");
+  alertBox.classList.add("success");
+  message.classList.add("success");
+
+  setTimeout(() => {
+    alertBox.classList.remove("showAlert");
+  }, 1100);
 }
